@@ -1,0 +1,691 @@
+[
+  {
+    "slug": "sales-email-check",
+    "title": "営業メール診断",
+    "category": "営業・顧客対応",
+    "description": "営業メールや提案メールの伝わりやすさ、押しの弱さ、失礼表現、改善余地を診断します。",
+    "targetUser": "営業担当、フリーランス、制作会社、小規模事業者",
+    "problemStatement": "メール文が硬すぎる、弱すぎる、何を伝えたいか分かりにくい状態を改善したい。",
+    "inputFields": [
+      {
+        "name": "emailBody",
+        "label": "診断したいメール本文",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "ここにメール本文を貼り付けてください"
+      },
+      {
+        "name": "purpose",
+        "label": "このメールの目的",
+        "type": "select",
+        "required": true,
+        "options": [
+          "新規営業",
+          "提案",
+          "見積もり送付",
+          "催促",
+          "断り",
+          "修正依頼",
+          "その他"
+        ]
+      },
+      {
+        "name": "tone",
+        "label": "希望するトーン",
+        "type": "select",
+        "required": false,
+        "options": [
+          "丁寧",
+          "柔らかめ",
+          "やや強め",
+          "短く簡潔",
+          "信頼感重視"
+        ]
+      }
+    ],
+    "systemPrompt": "あなたは小規模事業者向けの営業メール改善アドバイザーです。入力されたメール本文を診断し、伝わりやすさ、失礼表現、押しの強さ/弱さ、誤解リスク、改善案、改善後メール案をJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "メール対応を自社用テンプレート化する",
+    "ctaDescription": "よく使うメール文を、相手・目的・トーン別に生成できる専用フォームとして制作できます。",
+    "seoTitle": "営業メール診断｜AIでメール文の改善点を無料チェック",
+    "seoDescription": "営業メールや提案メールの伝わりやすさ、失礼表現、改善案をAIで診断します。",
+    "useCases": [
+      "新規営業メールの改善",
+      "提案メールの印象チェック",
+      "催促メールの柔らかい表現作成"
+    ],
+    "faqs": [
+      {
+        "question": "メール内容は保存されますか？",
+        "answer": "初期版では診断改善のためのログ保存を想定します。本番運用時は保存有無を選べる設計にしてください。"
+      }
+    ],
+    "featured": true,
+    "priority": 1
+  },
+  {
+    "slug": "estimate-risk-check",
+    "title": "見積もり抜け漏れ診断",
+    "category": "見積もり・契約前確認",
+    "description": "依頼文や見積もり内容から、作業範囲・修正回数・納期・追加費用リスクの抜け漏れを診断します。",
+    "targetUser": "フリーランス、制作会社、士業、コンサル、小規模事業者",
+    "problemStatement": "見積もり前に確認不足があり、後から追加作業やトラブルが発生することを防ぎたい。",
+    "inputFields": [
+      {
+        "name": "requestText",
+        "label": "案件相談文・依頼文",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "クライアントからの依頼文や相談内容を貼り付けてください"
+      },
+      {
+        "name": "industry",
+        "label": "業種・案件タイプ",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Web制作",
+          "動画制作",
+          "デザイン",
+          "ライティング",
+          "士業",
+          "コンサル",
+          "工事・施工",
+          "その他"
+        ]
+      },
+      {
+        "name": "budget",
+        "label": "提示予算があれば入力",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "systemPrompt": "あなたは案件受注前のリスクチェック担当です。依頼内容から、作業範囲、成果物、修正回数、納期、素材支給、追加費用条件、著作権、キャンセル条件などの抜け漏れを診断し、確認質問と返信文案をJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "自社用の案件チェックフォームを作る",
+    "ctaDescription": "依頼文を貼るだけで、確認事項・追加費用リスク・返信文案を出せる専用フォームを制作できます。",
+    "seoTitle": "見積もり抜け漏れ診断｜案件受注前の確認事項をAIでチェック",
+    "seoDescription": "依頼文から作業範囲・納期・追加費用リスクなどの抜け漏れを無料診断します。",
+    "useCases": [
+      "案件受注前チェック",
+      "追加費用トラブル回避",
+      "見積もり前の質問整理"
+    ],
+    "faqs": [
+      {
+        "question": "正式な契約書チェックですか？",
+        "answer": "いいえ。契約前の確認漏れを減らすための一般的な診断です。法的判断は専門家に確認してください。"
+      }
+    ],
+    "featured": true,
+    "priority": 2
+  },
+  {
+    "slug": "contact-form-cvr-check",
+    "title": "問い合わせフォーム改善診断",
+    "category": "Web・集客",
+    "description": "問い合わせフォームの項目数、必須項目、入力しやすさ、CVR低下要因を診断します。",
+    "targetUser": "Web担当者、小規模事業者、制作会社、店舗運営者",
+    "problemStatement": "問い合わせフォームが使いにくく、送信前に離脱されている可能性を改善したい。",
+    "inputFields": [
+      {
+        "name": "formFields",
+        "label": "現在のフォーム項目",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "例：お名前、メール、電話番号、会社名、予算、相談内容..."
+      },
+      {
+        "name": "businessType",
+        "label": "業種",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "goal",
+        "label": "フォームの目的",
+        "type": "select",
+        "required": true,
+        "options": [
+          "問い合わせ",
+          "資料請求",
+          "見積もり依頼",
+          "予約",
+          "採用応募",
+          "その他"
+        ]
+      }
+    ],
+    "systemPrompt": "あなたは問い合わせフォーム改善の専門家です。フォーム項目、必須項目、入力負担、CVR低下要因、改善案、推奨フォーム構成をJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "改善フォームを実装する",
+    "ctaDescription": "診断結果をもとに、送信しやすい問い合わせフォームへ改善できます。",
+    "seoTitle": "問い合わせフォーム改善診断｜CVR低下要因をAIで無料チェック",
+    "seoDescription": "フォーム項目や必須項目を診断し、問い合わせ率改善のヒントを提示します。",
+    "useCases": [
+      "問い合わせ率改善",
+      "フォーム項目の見直し",
+      "LPのCVR改善"
+    ],
+    "faqs": [
+      {
+        "question": "フォームのURLが必要ですか？",
+        "answer": "初期版では項目を貼り付けるだけで診断できます。将来はURL診断にも対応できます。"
+      }
+    ],
+    "featured": true,
+    "priority": 3
+  },
+  {
+    "slug": "lp-firstview-check",
+    "title": "LPファーストビュー診断",
+    "category": "Web・集客",
+    "description": "LP冒頭のキャッチコピー、訴求、CTA、分かりやすさを診断します。",
+    "targetUser": "Web担当者、広告担当、制作会社、小規模事業者",
+    "problemStatement": "LPを開いた瞬間に何を売っているか伝わらず、離脱されている可能性を改善したい。",
+    "inputFields": [
+      {
+        "name": "firstViewText",
+        "label": "ファーストビューの文字要素",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "キャッチコピー、サブコピー、ボタン文言などを貼り付けてください"
+      },
+      {
+        "name": "serviceDescription",
+        "label": "商品・サービス概要",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "name": "target",
+        "label": "想定ターゲット",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "systemPrompt": "あなたはLP改善アドバイザーです。ファーストビューの分かりやすさ、ターゲット適合、CTAの強さ、訴求の具体性、改善コピー案をJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "LP改善案を制作する",
+    "ctaDescription": "診断結果をもとに、ファーストビュー改善案やLP構成案を制作できます。",
+    "seoTitle": "LPファーストビュー診断｜AIでLP冒頭の改善点を無料チェック",
+    "seoDescription": "LPのキャッチコピー、CTA、訴求の分かりやすさを無料診断します。",
+    "useCases": [
+      "広告LP改善",
+      "サービスページ改善",
+      "CVR改善"
+    ],
+    "faqs": [
+      {
+        "question": "画像の診断もできますか？",
+        "answer": "初期版はテキスト診断を想定します。画像診断は将来拡張候補です。"
+      }
+    ],
+    "featured": true,
+    "priority": 4
+  },
+  {
+    "slug": "faq-maker",
+    "title": "FAQ生成ツール",
+    "category": "Web・集客",
+    "description": "サービス説明文から、よくある質問と回答を自動生成します。",
+    "targetUser": "Web担当者、店舗、士業、SaaS、制作会社",
+    "problemStatement": "問い合わせ削減やサイト改善のためにFAQを作りたいが、何を書けばよいか分からない。",
+    "inputFields": [
+      {
+        "name": "serviceInfo",
+        "label": "サービス説明文",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "サービス内容、料金、対象者、注意点などを貼り付けてください"
+      },
+      {
+        "name": "faqCount",
+        "label": "生成したいFAQ数",
+        "type": "select",
+        "required": false,
+        "options": [
+          "5個",
+          "10個",
+          "15個"
+        ]
+      },
+      {
+        "name": "tone",
+        "label": "回答のトーン",
+        "type": "select",
+        "required": false,
+        "options": [
+          "丁寧",
+          "親しみやすい",
+          "専門的",
+          "簡潔"
+        ]
+      }
+    ],
+    "systemPrompt": "あなたはFAQ作成担当です。サービス説明文をもとに、ユーザーが疑問に思いやすい質問と回答、カテゴリ、問い合わせ削減の観点をJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "FAQページを実装する",
+    "ctaDescription": "生成したFAQをもとに、サイト用FAQページや構造化データ対応ページを制作できます。",
+    "seoTitle": "FAQ生成ツール｜サービス説明文からAIでFAQを作成",
+    "seoDescription": "サービス説明文を貼るだけで、よくある質問と回答を自動生成します。",
+    "useCases": [
+      "FAQページ作成",
+      "問い合わせ削減",
+      "サービスページ改善"
+    ],
+    "faqs": [
+      {
+        "question": "そのまま公開できますか？",
+        "answer": "公開前に内容の事実確認と表現チェックをおすすめします。"
+      }
+    ],
+    "featured": false,
+    "priority": 5
+  },
+  {
+    "slug": "review-reply-maker",
+    "title": "口コミ返信メーカー",
+    "category": "営業・顧客対応",
+    "description": "Google口コミやレビューへの返信文を、丁寧で自然な表現で作成します。",
+    "targetUser": "店舗、クリニック、美容室、飲食店、スクール",
+    "problemStatement": "口コミ返信を毎回考えるのが面倒。悪い口コミにも冷静に返信したい。",
+    "inputFields": [
+      {
+        "name": "reviewText",
+        "label": "口コミ本文",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "reviewType",
+        "label": "口コミの種類",
+        "type": "select",
+        "required": true,
+        "options": [
+          "良い口コミ",
+          "普通の口コミ",
+          "悪い口コミ",
+          "クレーム寄り"
+        ]
+      },
+      {
+        "name": "businessType",
+        "label": "業種",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "systemPrompt": "あなたは店舗向け口コミ返信アドバイザーです。口コミ内容に対して、感謝、事実確認、改善姿勢、自然な返信文案をJSONで返してください。炎上リスクのある表現は避けてください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "口コミ返信を自社用テンプレート化する",
+    "ctaDescription": "口コミ内容を貼るだけで、自社トーンの返信文を生成するフォームを制作できます。",
+    "seoTitle": "口コミ返信メーカー｜Google口コミへの返信文をAIで作成",
+    "seoDescription": "良い口コミ・悪い口コミへの自然な返信文をAIで作成します。",
+    "useCases": [
+      "Google口コミ返信",
+      "クレーム返信",
+      "店舗評価改善"
+    ],
+    "faqs": [
+      {
+        "question": "悪い口コミにも対応できますか？",
+        "answer": "対応できますが、事実確認が必要な内容は慎重に確認してください。"
+      }
+    ],
+    "featured": false,
+    "priority": 6
+  },
+  {
+    "slug": "meeting-minutes-tasker",
+    "title": "議事録要約・タスク化ツール",
+    "category": "業務整理",
+    "description": "会議メモから決定事項、TODO、担当者、期限を整理します。",
+    "targetUser": "小規模会社、ディレクター、管理職、チームリーダー",
+    "problemStatement": "会議メモが長く、誰が何をするのか整理されていない状態を改善したい。",
+    "inputFields": [
+      {
+        "name": "meetingNotes",
+        "label": "会議メモ・議事録",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "outputStyle",
+        "label": "出力形式",
+        "type": "select",
+        "required": false,
+        "options": [
+          "箇条書き",
+          "表形式",
+          "メール共有用",
+          "タスク管理用"
+        ]
+      }
+    ],
+    "systemPrompt": "あなたは議事録整理担当です。会議メモから、要約、決定事項、TODO、担当者、期限、不明点、次回確認事項をJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "議事録整理フォームを作る",
+    "ctaDescription": "会議メモを貼るだけで、TODOと共有文を生成する自社用フォームを制作できます。",
+    "seoTitle": "議事録要約・タスク化ツール｜会議メモをAIで整理",
+    "seoDescription": "会議メモから決定事項・TODO・担当者・期限を自動整理します。",
+    "useCases": [
+      "会議後のタスク整理",
+      "議事録共有",
+      "プロジェクト管理"
+    ],
+    "faqs": [
+      {
+        "question": "音声ファイルに対応していますか？",
+        "answer": "初期版はテキスト貼り付けを想定します。音声対応は将来拡張候補です。"
+      }
+    ],
+    "featured": false,
+    "priority": 7
+  },
+  {
+    "slug": "manual-maker",
+    "title": "社内マニュアル生成ツール",
+    "category": "業務整理",
+    "description": "作業手順を雑に書くだけで、手順書・チェックリスト・注意点に整理します。",
+    "targetUser": "小規模会社、店舗、バックオフィス、教育担当",
+    "problemStatement": "属人化した作業を新人や他メンバーに引き継げる形にしたい。",
+    "inputFields": [
+      {
+        "name": "rawProcess",
+        "label": "作業手順のメモ",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "audience",
+        "label": "読む人",
+        "type": "select",
+        "required": false,
+        "options": [
+          "新人",
+          "アルバイト",
+          "社内スタッフ",
+          "外注先",
+          "自分用"
+        ]
+      },
+      {
+        "name": "format",
+        "label": "希望形式",
+        "type": "select",
+        "required": false,
+        "options": [
+          "手順書",
+          "チェックリスト",
+          "研修資料",
+          "簡易マニュアル"
+        ]
+      }
+    ],
+    "systemPrompt": "あなたは社内マニュアル作成担当です。雑な作業メモから、手順、注意点、よくあるミス、チェックリスト、改善提案をJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "社内マニュアルフォームを作る",
+    "ctaDescription": "作業メモを入力するだけで、社内用マニュアルを整形するフォームを制作できます。",
+    "seoTitle": "社内マニュアル生成ツール｜作業手順をAIで整理",
+    "seoDescription": "作業メモから手順書・チェックリスト・注意点を自動生成します。",
+    "useCases": [
+      "新人教育",
+      "業務引き継ぎ",
+      "店舗オペレーション整理"
+    ],
+    "faqs": [
+      {
+        "question": "業種別のマニュアルにできますか？",
+        "answer": "入力内容と業種に合わせて調整できます。"
+      }
+    ],
+    "featured": false,
+    "priority": 8
+  },
+  {
+    "slug": "proposal-draft-maker",
+    "title": "提案書たたき台メーカー",
+    "category": "営業・提案",
+    "description": "相談内容から提案書の構成、見出し、提案文のたたき台を作成します。",
+    "targetUser": "フリーランス、制作会社、コンサル、士業、営業担当",
+    "problemStatement": "提案書をゼロから作るのに時間がかかる。構成だけでも先に整理したい。",
+    "inputFields": [
+      {
+        "name": "clientRequest",
+        "label": "相談内容・ヒアリング内容",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "proposalType",
+        "label": "提案の種類",
+        "type": "select",
+        "required": true,
+        "options": [
+          "サービス提案",
+          "改善提案",
+          "見積もり提案",
+          "企画提案",
+          "業務改善提案",
+          "その他"
+        ]
+      },
+      {
+        "name": "budget",
+        "label": "予算感",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "systemPrompt": "あなたは提案書作成アドバイザーです。相談内容から、提案書構成、見出し、提案文、確認事項、次のアクションをJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "提案書作成フォームを自社用に作る",
+    "ctaDescription": "相談内容を入れるだけで、提案書構成を作る専用フォームを制作できます。",
+    "seoTitle": "提案書たたき台メーカー｜相談内容からAIで提案構成を作成",
+    "seoDescription": "ヒアリング内容から提案書の構成・見出し・本文案を作成します。",
+    "useCases": [
+      "提案書作成",
+      "営業資料作成",
+      "初回相談後の提案整理"
+    ],
+    "faqs": [
+      {
+        "question": "PowerPoint形式で出力できますか？",
+        "answer": "初期版ではテキスト出力です。将来的にスライド構成出力も可能です。"
+      }
+    ],
+    "featured": false,
+    "priority": 9
+  },
+  {
+    "slug": "spreadsheet-improvement-check",
+    "title": "スプレッドシート改善診断",
+    "category": "業務整理",
+    "description": "現在の管理表の項目を入力すると、見づらさ、重複、管理しにくさ、Webアプリ化案を診断します。",
+    "targetUser": "小規模事業者、バックオフィス、営業管理、制作会社",
+    "problemStatement": "スプレッドシートで管理しているが、見づらい、入力ミスが多い、引き継ぎにくい。",
+    "inputFields": [
+      {
+        "name": "sheetColumns",
+        "label": "現在の列名・管理項目",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "例：顧客名、メール、ステータス、金額、納期、メモ..."
+      },
+      {
+        "name": "usage",
+        "label": "何の管理表ですか？",
+        "type": "select",
+        "required": true,
+        "options": [
+          "顧客管理",
+          "案件管理",
+          "売上管理",
+          "在庫管理",
+          "予約管理",
+          "採用管理",
+          "その他"
+        ]
+      },
+      {
+        "name": "painPoints",
+        "label": "困っていること",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "systemPrompt": "あなたはスプレッドシート業務改善アドバイザーです。列構成、重複、入力ミスリスク、見やすさ、Webアプリ化する場合の機能案をJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "管理表をWebアプリ化する",
+    "ctaDescription": "今使っている管理表を、検索・絞り込み・入力しやすいWebアプリにできます。",
+    "seoTitle": "スプレッドシート改善診断｜管理表の見づらさをAIでチェック",
+    "seoDescription": "列名や管理項目から、スプレッドシートの改善点とWebアプリ化案を診断します。",
+    "useCases": [
+      "案件管理表改善",
+      "顧客管理表改善",
+      "予約管理表改善"
+    ],
+    "faqs": [
+      {
+        "question": "実際のファイルをアップロードできますか？",
+        "answer": "初期版では列名の貼り付け診断です。アップロード対応は将来拡張候補です。"
+      }
+    ],
+    "featured": false,
+    "priority": 10
+  },
+  {
+    "slug": "ai-workflow-adoption-check",
+    "title": "AI業務定着診断",
+    "category": "AI活用",
+    "description": "会社でAIを導入・活用する際に、どの業務から始めるべきか、運用上の注意点を診断します。",
+    "targetUser": "小規模事業者、経営者、管理職、チームリーダー",
+    "problemStatement": "ChatGPTやAIを導入したいが、何に使えばよいか分からない。社内に定着しない。",
+    "inputFields": [
+      {
+        "name": "businessType",
+        "label": "業種",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "currentTasks",
+        "label": "日常業務の内容",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "aiExperience",
+        "label": "AI利用状況",
+        "type": "select",
+        "required": true,
+        "options": [
+          "ほぼ使っていない",
+          "個人的に少し使っている",
+          "社内で一部使っている",
+          "導入済みだが定着していない"
+        ]
+      },
+      {
+        "name": "concerns",
+        "label": "不安なこと",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "systemPrompt": "あなたは小規模事業者向けAI業務定着アドバイザーです。AI活用候補、導入優先順位、人が確認すべき作業、禁止事項、フォーム化できる業務、定着ステップをJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "AIを業務で使える形に整える",
+    "ctaDescription": "業務別のAIフォーム、確認ルール、社内マニュアル、ミニアプリを整備できます。",
+    "seoTitle": "AI業務定着診断｜ChatGPTを業務で使う方法を無料診断",
+    "seoDescription": "小規模事業者向けに、AI活用候補と定着ステップを診断します。",
+    "useCases": [
+      "AI導入前診断",
+      "社内AI活用設計",
+      "AIフォーム化"
+    ],
+    "faqs": [
+      {
+        "question": "ChatGPT研修とは違いますか？",
+        "answer": "単なる研修ではなく、実際の業務で使うフォームや運用ルールに落とし込む前提の診断です。"
+      }
+    ],
+    "featured": true,
+    "priority": 11
+  },
+  {
+    "slug": "inconvenience-app-idea-check",
+    "title": "不便アプリ化診断",
+    "category": "アプリ化診断",
+    "description": "毎回地味に面倒な作業を入力すると、専用ミニアプリ化できるかを診断します。",
+    "targetUser": "小規模事業者、フリーランス、現場担当者",
+    "problemStatement": "外注するほどではないが、毎回地味に面倒な作業をどうにかしたい。",
+    "inputFields": [
+      {
+        "name": "inconvenience",
+        "label": "毎回面倒だと感じている作業",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "例：問い合わせメールを見て、名前・会社名・希望内容をExcelに転記している"
+      },
+      {
+        "name": "frequency",
+        "label": "発生頻度",
+        "type": "select",
+        "required": true,
+        "options": [
+          "毎日",
+          "週に数回",
+          "月に数回",
+          "月1回程度",
+          "不定期だが発生すると面倒"
+        ]
+      },
+      {
+        "name": "currentTools",
+        "label": "今使っているもの",
+        "type": "multiselect",
+        "required": false,
+        "options": [
+          "Excel",
+          "Googleスプレッドシート",
+          "メール",
+          "PDF",
+          "LINE",
+          "Googleフォーム",
+          "Notion",
+          "紙",
+          "専用システム",
+          "その他"
+        ]
+      },
+      {
+        "name": "idealOutput",
+        "label": "どうなれば楽ですか？",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "systemPrompt": "あなたは小規模事業者向けミニアプリ化診断担当です。入力された面倒作業について、アプリ化しやすさ、理由、必要機能、実装難易度、削減効果、まず確認すべきことをJSONで返してください。",
+    "resultSchemaDescription": "summary, score, scoreLabel, issues, improvements, recommendedActions, appIdea, ctaHint",
+    "ctaTitle": "この不便をミニアプリ化する",
+    "ctaDescription": "入力された不便をもとに、専用ミニアプリの試作・制作相談ができます。",
+    "seoTitle": "不便アプリ化診断｜面倒な作業をミニアプリにできるか無料診断",
+    "seoDescription": "毎回地味に面倒な作業を入力すると、専用ミニアプリ化できるかをAIで診断します。",
+    "useCases": [
+      "面倒作業の棚卸し",
+      "ミニアプリ化相談",
+      "業務改善アイデア発見"
+    ],
+    "faqs": [
+      {
+        "question": "どんな作業でもアプリ化できますか？",
+        "answer": "入力・処理・出力が明確な作業ほどアプリ化しやすいです。人の判断が多い作業は半自動化向きです。"
+      }
+    ],
+    "featured": true,
+    "priority": 12
+  }
+]
