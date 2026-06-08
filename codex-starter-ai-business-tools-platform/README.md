@@ -24,9 +24,12 @@ npm run dev
 ```bash
 OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4o-mini
+STRIPE_DETAILED_REPORT_PRICE_ID=
+STRIPE_MINI_APP_DEPOSIT_PRICE_ID=
 ```
 
 `OPENAI_API_KEY` が未設定の場合、診断APIはモックレスポンスを返します。
+Stripe関連の環境変数は将来の決済導入用の予約枠です。初期版では決済処理は行いません。
 
 ## ツール追加方法
 

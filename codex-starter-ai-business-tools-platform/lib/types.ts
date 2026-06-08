@@ -51,7 +51,7 @@ export type DiagnosisResult = {
 
 export type EventLog = {
   id: string;
-  type: "diagnosis" | "cta_click" | "request";
+  type: "diagnosis" | "cta_click" | "request" | "report_request";
   toolSlug?: string;
   createdAt: string;
   payload: Record<string, unknown>;

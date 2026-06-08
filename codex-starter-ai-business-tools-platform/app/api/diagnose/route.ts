@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
 import { createMockDiagnosis } from "@/lib/mockDiagnosis";
+import { countFormDataCharacters, FREE_INPUT_CHAR_LIMIT } from "@/lib/limits";
+import { toLiteDiagnosisResult } from "@/lib/resultPolicy";
 import { getToolBySlug } from "@/lib/tools";
 import type { DiagnosisResult } from "@/lib/types";
 
 const JSON_INSTRUCTION = `必ず次のJSON形式だけで返してください。
 {
-  "summary": "診断結果の要約",
+  "summary": "診断結果の短い要約",
   "score": 78,
   "scoreLabel": "改善余地あり",
-  "issues": ["問題点1", "問題点2"],
-  "improvements": ["改善案1", "改善案2"],
+  "issues": ["重要な問題点1", "重要な問題点2"],
+  "improvements": ["重要な改善案1", "重要な改善案2"],
   "recommendedActions": ["次にやること1", "次にやること2"],
   "appIdea": {
     "name": "専用ミニアプリ案",
@@ -32,20 +34,28 @@ export async function POST(request: Request) {
     }
 
     const formData = body.formData ?? {};
+    const inputCharacterCount = countFormDataCharacters(formData);
+    if (inputCharacterCount > FREE_INPUT_CHAR_LIMIT) {
+      return NextResponse.json(
+        { error: `無料版の入力は${FREE_INPUT_CHAR_LIMIT}文字までです。` },
+        { status: 400 }
+      );
+    }
+
     if (!process.env.OPENAI_API_KEY) {
       return NextResponse.json({
         mode: "mock",
-        result: createMockDiagnosis(tool, formData)
+        result: toLiteDiagnosisResult(createMockDiagnosis(tool, formData))
       });
     }
 
     try {
       const result = await diagnoseWithOpenAI(tool.systemPrompt, tool.title, formData);
-      return NextResponse.json({ mode: "openai", result });
+      return NextResponse.json({ mode: "openai", result: toLiteDiagnosisResult(result) });
     } catch (error) {
       return NextResponse.json({
         mode: "mock",
-        result: createMockDiagnosis(tool, formData),
+        result: toLiteDiagnosisResult(createMockDiagnosis(tool, formData)),
         warning:
           error instanceof Error
             ? `OpenAI連携でエラーが出たためモック結果を表示しました: ${error.message}`
@@ -73,7 +83,7 @@ async function diagnoseWithOpenAI(
       input: [
         {
           role: "system",
-          content: `${systemPrompt}\n${JSON_INSTRUCTION}\nユーザーを不安にさせすぎず、具体的な作業改善として返してください。`
+          content: `${systemPrompt}\n${JSON_INSTRUCTION}\n無料ライト版として短く返してください。issues, improvements, recommendedActionsは各2件までです。ユーザーを不安にさせすぎず、具体的な作業改善として返してください。`
         },
         {
           role: "user",

@@ -1,8 +1,14 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { DiagnosisResultView } from "@/components/DiagnosisResultView";
 import { writeEvent } from "@/lib/analytics";
+import { hasFreeDiagnosisRemaining, readFreeUsage, recordFreeDiagnosis } from "@/lib/freeUsage";
+import {
+  countFormDataCharacters,
+  FREE_DAILY_DIAGNOSIS_LIMIT,
+  FREE_INPUT_CHAR_LIMIT
+} from "@/lib/limits";
 import type { DiagnosisResult, ToolDefinition } from "@/lib/types";
 
 type FormValue = string | string[];
@@ -12,9 +18,27 @@ export function DiagnosisForm({ tool }: { tool: ToolDefinition }) {
   const [result, setResult] = useState<DiagnosisResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [freeUsageCount, setFreeUsageCount] = useState(0);
+  const inputCharacterCount = countFormDataCharacters(formData);
+  const isOverFreeInputLimit = inputCharacterCount > FREE_INPUT_CHAR_LIMIT;
+  const hasRemainingFreeDiagnosis = freeUsageCount < FREE_DAILY_DIAGNOSIS_LIMIT;
+
+  useEffect(() => {
+    setFreeUsageCount(readFreeUsage().count);
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!hasFreeDiagnosisRemaining()) {
+      setError("無料診断は未登録ユーザーの場合、1日1回までです。詳細レポートや制作相談をご利用ください。");
+      setFreeUsageCount(readFreeUsage().count);
+      return;
+    }
+    if (isOverFreeInputLimit) {
+      setError(`無料版の入力は${FREE_INPUT_CHAR_LIMIT}文字までです。内容を短くして再度お試しください。`);
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
     setResult(null);
@@ -34,6 +58,8 @@ export function DiagnosisForm({ tool }: { tool: ToolDefinition }) {
         throw new Error(payload.error ?? "診断に失敗しました。");
       }
       setResult(payload.result);
+      recordFreeDiagnosis();
+      setFreeUsageCount(readFreeUsage().count);
       writeEvent({
         type: "diagnosis",
         toolSlug: tool.slug,
@@ -55,7 +81,28 @@ export function DiagnosisForm({ tool }: { tool: ToolDefinition }) {
     <div>
       <form onSubmit={handleSubmit} className="rounded-lg border border-line bg-white p-5 shadow-sm">
         <div className="mb-5 rounded-md bg-teal-50 p-4 text-sm leading-7 text-teal-900">
-          個人情報や機密情報は必要以上に入力しないでください。APIキー未設定時はモック診断で動作します。
+          無料版は未登録ユーザー1日1回、入力{FREE_INPUT_CHAR_LIMIT}文字までです。結果はライト版で表示します。
+          APIキー未設定時はモック診断で動作します。
+        </div>
+        <div className="mb-5 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-md border border-line bg-paper p-3 text-sm">
+            <p className="font-semibold text-ink">本日の無料診断</p>
+            <p className="mt-1 text-muted">
+              {hasRemainingFreeDiagnosis
+                ? `残り${FREE_DAILY_DIAGNOSIS_LIMIT - freeUsageCount}回`
+                : "上限に達しました"}
+            </p>
+          </div>
+          <div
+            className={`rounded-md border p-3 text-sm ${
+              isOverFreeInputLimit ? "border-amber-300 bg-amber-50" : "border-line bg-paper"
+            }`}
+          >
+            <p className="font-semibold text-ink">入力文字数</p>
+            <p className={isOverFreeInputLimit ? "mt-1 text-amber-800" : "mt-1 text-muted"}>
+              {inputCharacterCount} / {FREE_INPUT_CHAR_LIMIT}文字
+            </p>
+          </div>
         </div>
         <div className="space-y-5">
           {tool.inputFields.map((field) => (
@@ -144,10 +191,10 @@ export function DiagnosisForm({ tool }: { tool: ToolDefinition }) {
         ) : null}
         <button
           type="submit"
-          disabled={isLoading}
+          disabled={isLoading || isOverFreeInputLimit || !hasRemainingFreeDiagnosis}
           className="mt-6 w-full rounded-md bg-accent px-5 py-3 font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isLoading ? "診断中です..." : "無料で診断する"}
+          {isLoading ? "診断中です..." : "ライト版を無料で診断する"}
         </button>
       </form>
 

@@ -20,6 +20,7 @@ export function AdminDashboard() {
           tool,
           diagnoses: toolEvents.filter((event) => event.type === "diagnosis").length,
           ctaClicks: toolEvents.filter((event) => event.type === "cta_click").length,
+          reportRequests: toolEvents.filter((event) => event.type === "report_request").length,
           requests: toolEvents.filter((event) => event.type === "request").length
         };
       }),
@@ -39,14 +40,16 @@ export function AdminDashboard() {
 
   const totalDiagnoses = events.filter((event) => event.type === "diagnosis").length;
   const totalCtaClicks = events.filter((event) => event.type === "cta_click").length;
+  const totalReportRequests = events.filter((event) => event.type === "report_request").length;
   const totalRequests = events.filter((event) => event.type === "request").length;
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="診断回数" value={totalDiagnoses} />
         <StatCard label="CTAクリック" value={totalCtaClicks} />
-        <StatCard label="問い合わせ" value={totalRequests} />
+        <StatCard label="詳細レポート申込" value={totalReportRequests} />
+        <StatCard label="制作相談" value={totalRequests} />
       </div>
 
       <div className="rounded-lg border border-line bg-white p-5">
@@ -60,14 +63,15 @@ export function AdminDashboard() {
           </button>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse text-sm">
+          <table className="w-full min-w-[860px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-line text-left text-muted">
                 <th className="py-3 pr-4">ツール</th>
                 <th className="py-3 pr-4">カテゴリ</th>
                 <th className="py-3 pr-4">診断</th>
                 <th className="py-3 pr-4">CTA</th>
-                <th className="py-3 pr-4">問い合わせ</th>
+                <th className="py-3 pr-4">詳細レポート</th>
+                <th className="py-3 pr-4">制作相談</th>
               </tr>
             </thead>
             <tbody>
@@ -77,6 +81,7 @@ export function AdminDashboard() {
                   <td className="py-3 pr-4 text-muted">{row.tool.category}</td>
                   <td className="py-3 pr-4">{row.diagnoses}</td>
                   <td className="py-3 pr-4">{row.ctaClicks}</td>
+                  <td className="py-3 pr-4">{row.reportRequests}</td>
                   <td className="py-3 pr-4">{row.requests}</td>
                 </tr>
               ))}

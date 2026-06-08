@@ -12,7 +12,7 @@ export default function AdminPage() {
       <p className="text-sm font-semibold text-accent">Admin</p>
       <h1 className="mt-3 text-3xl font-bold text-ink">簡易管理画面</h1>
       <p className="mt-3 max-w-3xl leading-7 text-muted">
-        初期版ではブラウザのlocalStorageに保存された診断、CTAクリック、問い合わせログを集計します。
+        初期版ではブラウザのlocalStorageに保存された診断、CTAクリック、詳細レポート申込、制作相談ログを集計します。
       </p>
       <div className="mt-8">
         <AdminDashboard />
