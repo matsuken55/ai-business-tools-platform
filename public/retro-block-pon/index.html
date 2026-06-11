@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Retro Block Pon</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page-shell" aria-label="Retro Block Pon">
+      <section class="cabinet" aria-label="レトロゲーム画面">
+        <div class="lime-frame">
+          <div class="black-mat">
+            <canvas id="gameCanvas" width="640" height="480" aria-label="Retro Block Pon game canvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="instruction-panel" aria-label="操作説明">
+        <h1>RETRO BLOCK PON</h1>
+        <p>
+          スペースキーで開始。左右キーで白いベースバーを動かし、戻り際の打撃速度で小さな白球を強く打ち返してください。
+        </p>
+        <dl>
+          <div><dt>← / →</dt><dd>ベースバー移動</dd></div>
+          <div><dt>SPACE</dt><dd>開始 / ベースバーを沈めて打つ</dd></div>
+          <div><dt>R</dt><dd>ゲームリセット</dd></div>
+        </dl>
+      </section>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>
