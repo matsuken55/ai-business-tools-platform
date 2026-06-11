@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  --lime-outer: #b8ef38;
+  --lime-inner: #74b818;
+  --cream: #f2eed0;
+  --ink: #0b0d08;
+  --panel: #17160e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(119, 96, 38, 0.22), transparent 26%),
+    radial-gradient(circle at 78% 84%, rgba(63, 82, 23, 0.24), transparent 32%),
+    #0a0a06;
+  color: var(--cream);
+  font-family: "MS Gothic", "Osaka-Mono", "Courier New", monospace;
+  image-rendering: pixelated;
+}
+
+.page-shell {
+  width: min(96vw, 940px);
+}
+
+.cabinet {
+  margin: 0 auto;
+  padding: clamp(6px, 1.4vw, 12px);
+  background: #26310d;
+  border: 4px solid #0a0a04;
+  box-shadow: 0 18px 0 rgba(0, 0, 0, 0.38);
+}
+
+.lime-frame {
+  padding: clamp(14px, 2.5vw, 28px);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 34%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, var(--lime-outer), var(--lime-inner));
+  border: 4px solid #d8ff66;
+  outline: 4px solid #36550a;
+}
+
+.black-mat {
+  padding: clamp(12px, 2vw, 22px);
+  background: #050503;
+  border: 3px solid #101707;
+  box-shadow: inset 0 0 0 3px #000;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  background: #5a3920;
+  border: 2px solid #201409;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.instruction-panel {
+  margin: 18px auto 0;
+  padding: 14px 16px;
+  max-width: 860px;
+  background: var(--panel);
+  border: 2px solid #5b6f1d;
+  box-shadow: inset 0 0 0 2px #050503;
+  color: #e8e1bc;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.instruction-panel h1 {
+  margin: 0 0 6px;
+  color: #c9f05a;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.instruction-panel p {
+  margin: 0 0 10px;
+}
+
+.instruction-panel dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.instruction-panel div {
+  padding: 8px;
+  background: #0b0b07;
+  border: 1px solid #3e4c12;
+}
+
+.instruction-panel dt {
+  color: #fff7d8;
+  font-weight: bold;
+}
+
+.instruction-panel dd {
+  margin: 2px 0 0;
+}
+
+@media (max-width: 680px) {
+  body {
+    padding: 8px;
+  }
+
+  .lime-frame {
+    padding: 12px;
+  }
+
+  .black-mat {
+    padding: 10px;
+  }
+
+  .instruction-panel dl {
+    grid-template-columns: 1fr;
+  }
+}
